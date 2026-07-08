@@ -175,6 +175,8 @@ window.I18N = (function () {
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyLang(btn.dataset.lang));
     });
+
+    setTimeout(() => document.body.classList.remove('lang-loading'), 2500);
     init();
   });
 

@@ -92,13 +92,18 @@ body:hover .cursor-glow { opacity: 1; }
 /* ===== Entry Animations ===== */
 .anim-in {
   opacity: 0;
-  transform: translateY(40px);
-  animation: animIn 0.9s var(--spring) forwards;
+  transform: translate3d(0, 30px, 0);
+  animation: animIn 0.85s var(--spring) both;
   animation-delay: var(--d, 0s);
+  will-change: transform, opacity;
 }
 
 @keyframes animIn {
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.anim-in-done {
+  will-change: auto;
 }
 
 /* ===== Glitch Effect ===== */
@@ -163,6 +168,14 @@ body:hover .cursor-glow { opacity: 1; }
   backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--border);
   transition: transform 0.4s ease, background 0.3s;
+}
+
+.header.header-hidden {
+  transform: translateY(-100%);
+}
+
+.header.nav-open {
+  transform: translateY(0);
 }
 
 .header.scrolled {
@@ -263,16 +276,18 @@ body:hover .cursor-glow { opacity: 1; }
   position: absolute;
   top: 15%;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -350px;
   width: 700px;
   height: 700px;
   background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
   pointer-events: none;
   animation: pulse-glow 5s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 .hero-glow-2 {
   top: 40%;
+  margin-left: -250px;
   width: 500px;
   height: 500px;
   animation-delay: -2.5s;
@@ -280,8 +295,8 @@ body:hover .cursor-glow { opacity: 1; }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
-  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
 }
 
 .hero-content {
@@ -294,10 +309,15 @@ body:hover .cursor-glow { opacity: 1; }
 }
 
 /* Avatar */
+.avatar-parallax {
+  flex-shrink: 0;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
 .avatar-wrap {
   position: relative;
-  flex-shrink: 0;
-  transition: transform 0.1s ease-out;
+  transition: transform 0.12s ease-out;
   transform-style: preserve-3d;
 }
 
@@ -353,6 +373,7 @@ body:hover .cursor-glow { opacity: 1; }
   position: absolute;
   inset: -45px;
   animation: orbit-spin 25s linear infinite;
+  pointer-events: none;
 }
 
 @keyframes orbit-spin {
@@ -372,21 +393,30 @@ body:hover .cursor-glow { opacity: 1; }
   letter-spacing: 0.1em;
   white-space: nowrap;
   box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-  animation: orbit-counter 25s linear infinite;
 }
 
-.orbit-go { top: 5%; left: 50%; animation-name: orbit-counter-go; }
-.orbit-ton { bottom: 15%; left: -5%; }
-.orbit-ml { bottom: 15%; right: -5%; }
+.orbit-go {
+  top: 5%;
+  left: 50%;
+  margin-left: -1.5rem;
+  animation: badge-counter 25s linear infinite;
+}
 
-@keyframes orbit-counter {
+.orbit-ton {
+  bottom: 15%;
+  left: -5%;
+  animation: badge-counter 25s linear infinite;
+}
+
+.orbit-ml {
+  bottom: 15%;
+  right: -5%;
+  animation: badge-counter 25s linear infinite;
+}
+
+@keyframes badge-counter {
   from { transform: rotate(0deg); }
   to { transform: rotate(-360deg); }
-}
-
-@keyframes orbit-counter-go {
-  from { transform: translateX(-50%) rotate(0deg); }
-  to { transform: translateX(-50%) rotate(-360deg); }
 }
 
 /* Hero Text */
@@ -525,6 +555,11 @@ body:hover .cursor-glow { opacity: 1; }
 }
 
 .terminal-body code { color: #e0e0e0; }
+
+.syn-kw { color: #c792ea; }
+.syn-type { color: #82aaff; }
+.syn-str { color: #a8ff78; }
+.syn-cmt { color: #546e7a; }
 
 .cursor {
   animation: cursor-blink 1s step-end infinite;
@@ -666,13 +701,14 @@ body:hover .cursor-glow { opacity: 1; }
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
   position: relative;
 }
 
 .about-card:hover {
   border-color: var(--border-hover);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255,255,255,0.02);
+  transform: translateY(-6px);
 }
 
 .card-glow {
@@ -844,12 +880,13 @@ body:hover .cursor-glow { opacity: 1; }
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 .project-featured:hover {
   border-color: var(--border-hover);
   box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(255,255,255,0.02);
+  transform: translateY(-4px);
 }
 
 .project-num {
@@ -1079,16 +1116,16 @@ body:hover .cursor-glow { opacity: 1; }
 /* Reveal Animations */
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-left { transform: translateX(-40px) translateY(20px); }
-.reveal-right { transform: translateX(40px) translateY(20px); }
+.reveal-left { transform: translate3d(-28px, 20px, 0); }
+.reveal-right { transform: translate3d(28px, 20px, 0); }
 
 .reveal.visible {
   opacity: 1;
-  transform: translate(0, 0);
+  transform: translate3d(0, 0, 0);
 }
 
 .reveal-scale {
