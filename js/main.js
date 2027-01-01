@@ -29,3 +29,31 @@ function highlight(){
 }
 window.addEventListener('scroll',highlight,{passive:true})
 highlight()
+
+const views=document.querySelectorAll('.views button')
+const gallery=document.querySelector('.gallery')
+views.forEach((button,index)=>button.onclick=()=>{
+ views.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ if(index)gallery.dataset.view=index
+ else delete gallery.dataset.view
+ gallery.querySelector('a').href=index===2?'./vanta/#case-study':'./vanta/'
+})
+const choices=document.querySelectorAll('.brief button')
+const telegram=document.querySelector('#contact a[href^="https://t.me"]')
+const mail=document.querySelector('#contact a[href^="mailto:"]')
+const destinations=[telegram.href,mail.href]
+function draft(){
+ const selected=[...choices].find(b=>b.getAttribute('aria-pressed')==='true')
+ const topic=selected?.textContent
+ const text=encodeURIComponent(document.documentElement.lang==='ru'
+  ?'Здравствуйте! Интересует разработка проекта «'+topic+'». Моя задача — '
+  :'Hi! I’d like to discuss a project ('+topic+'). My goal is ')
+ telegram.href=destinations[0]+(selected?'?text='+text:'')
+ mail.href=destinations[1]+(selected?'?subject='+encodeURIComponent(topic)+'&body='+text:'')
+}
+choices.forEach(button=>button.onclick=()=>{
+ const select=button.getAttribute('aria-pressed')!=='true'
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(select&&b===button)))
+ draft()
+})
+document.querySelectorAll('.lang-btn').forEach(button=>button.addEventListener('click',draft))
