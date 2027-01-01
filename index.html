@@ -1,383 +1,51 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="DJI CODER — Backend-разработчик на Go. Сложные распределённые системы, микросервисы, Python ML.">
-  <meta name="theme-color" content="#000000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta property="og:title" content="DJI CODER — Backend Engineer">
-  <meta property="og:description" content="Go · Distributed Systems · Python ML">
-  <meta property="og:image" content="./assets/avatar.png">
-  <title>DJI CODER — Backend Engineer</title>
-  <link rel="icon" type="image/png" href="./assets/avatar.png">
-  <link rel="apple-touch-icon" href="./assets/avatar.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/mobile.css">
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJI CODER — Web &amp; Backend Developer</title>
+<meta name="description" content="DJI CODER — разработка сайтов, 3D-интерфейсов, веб-приложений и серверных сервисов на Go.">
+<meta name="theme-color" content="#080a10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DJI CODER — Web &amp; Backend Developer">
+<meta property="og:description" content="Interactive websites, 3D product experiences and backend engineering in Go.">
+<meta property="og:image" content="https://andreevaleksandrgo.github.io/portfolio/assets/cover.jpg">
+<link rel="icon" href="./assets/mark.svg"><link rel="apple-touch-icon" href="./assets/avatar.png">
+<link rel="preload" href="./assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/style.css?v=web3"><link rel="stylesheet" href="./css/mobile.css?v=web3">
 </head>
-<body class="lang-loading">
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <canvas id="particles" aria-hidden="true"></canvas>
-  <canvas id="matrix" aria-hidden="true"></canvas>
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-
-  <header class="header">
-    <a href="#" class="logo">
-      <span class="logo-prompt">&gt;_</span>
-      <span class="logo-text">DJI CODER</span>
-    </a>
-    <div class="header-actions">
-      <nav class="nav" id="nav">
-        <a href="#about" data-i18n="nav_about">О себе</a>
-        <a href="#stack" data-i18n="nav_stack">Стек</a>
-        <a href="#projects" data-i18n="nav_projects">Проекты</a>
-        <a href="#contact" data-i18n="nav_contact">Контакты</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
-        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-    </div>
-    <button class="menu-toggle" aria-label="Меню" data-i18n-aria="menu_label" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <div class="lang-switch lang-switch-mobile" role="group" aria-label="Language">
-    <button class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
-    <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-  </div>
-
-  <main>
-    <section class="hero" id="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <div class="avatar-parallax">
-        <div class="avatar-wrap" data-tilt>
-          <div class="avatar-pulse"></div>
-          <div class="avatar-pulse avatar-pulse-2"></div>
-          <div class="avatar-ring"></div>
-          <div class="avatar-ring avatar-ring-2"></div>
-          <img src="./assets/avatar.png" alt="DJI CODER" class="avatar" width="280" height="280">
-          <div class="avatar-orbit">
-            <span class="orbit-badge orbit-go">GO</span>
-            <span class="orbit-badge orbit-ton">TON</span>
-            <span class="orbit-badge orbit-ml">ML</span>
-          </div>
-          <div class="mobile-badges">
-            <span class="mobile-badge">GO</span>
-            <span class="mobile-badge">TON</span>
-            <span class="mobile-badge">ML</span>
-          </div>
-        </div>
-        </div>
-
-        <div class="hero-text">
-          <p class="hero-label anim-in" style="--d:0.2s">
-            <span class="blink">●</span> <span data-i18n="hero_status">available for work</span>
-          </p>
-          <h1 class="hero-title">
-            <span class="title-line anim-in" style="--d:0.35s">Backend</span>
-            <span class="title-line title-accent anim-in glitch" data-text="Engineer" style="--d:0.5s">Engineer</span>
-          </h1>
-          <p class="hero-desc anim-in" style="--d:0.65s" data-i18n="hero_desc" data-i18n-html>
-            Проектирую и строю <strong>сложные распределённые системы</strong> на Go.
-            Изучаю <strong>Python ML</strong> — от моделей до продакшн-пайплайнов.
-          </p>
-          <div class="hero-actions anim-in" style="--d:0.8s">
-            <a href="#contact" class="btn btn-primary magnetic">
-              <span data-i18n="btn_contact">Связаться</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="https://github.com/AndreevAleksandrGo" class="btn btn-ghost magnetic" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.345-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="terminal anim-in" id="terminal" style="--d:1s">
-        <div class="terminal-bar">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="terminal-title" id="terminalTitle">main.go — DJI CODER</span>
-        </div>
-        <pre class="terminal-body"><code id="typewriter"></code><span class="cursor">█</span></pre>
-      </div>
-
-      <div class="marquee-wrap" aria-hidden="true">
-        <div class="marquee">
-          <span>Go</span><span>·</span><span>gRPC</span><span>·</span><span>Kafka</span><span>·</span>
-          <span>PostgreSQL</span><span>·</span><span>Redis</span><span>·</span><span>Docker</span><span>·</span>
-          <span>Clean Architecture</span><span>·</span><span>Python ML</span><span>·</span><span>PyTorch</span><span>·</span>
-          <span>TON</span><span>·</span><span>Microservices</span><span>·</span>
-          <span>Go</span><span>·</span><span>gRPC</span><span>·</span><span>Kafka</span><span>·</span>
-          <span>PostgreSQL</span><span>·</span><span>Redis</span><span>·</span><span>Docker</span><span>·</span>
-          <span>Clean Architecture</span><span>·</span><span>Python ML</span><span>·</span><span>PyTorch</span><span>·</span>
-          <span>TON</span><span>·</span><span>Microservices</span><span>·</span>
-        </div>
-      </div>
-
-      <div class="scroll-hint" aria-hidden="true">
-        <span data-i18n="scroll">scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">// 01</span>
-          <h2 class="section-title scramble" data-i18n="about_title" data-text="О себе">О себе</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="about-grid">
-          <div class="about-card reveal reveal-left shine-card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 data-i18n="about_1_title">Высокая нагрузка</h3>
-            <p data-i18n="about_1_desc">Микросервисы, очереди, кэширование — системы, которые выдерживают миллионы RPS без компромиссов.</p>
-            <div class="card-glow"></div>
-          </div>
-          <div class="about-card reveal shine-card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
-            </div>
-            <h3 data-i18n="about_2_title">Архитектура</h3>
-            <p data-i18n="about_2_desc">Clean Architecture, DDD, event-driven. Код, который легко масштабировать и поддерживать годами.</p>
-            <div class="card-glow"></div>
-          </div>
-          <div class="about-card reveal reveal-right shine-card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <h3 data-i18n="about_3_title">Python ML</h3>
-            <p data-i18n="about_3_desc">PyTorch, scikit-learn, FastAPI для ML-сервисов. Интеграция моделей в Go-бэкенд через gRPC.</p>
-            <div class="card-glow"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="stack">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">// 02</span>
-          <h2 class="section-title scramble" data-i18n="stack_title" data-text="Технологии">Технологии</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="stack-grid">
-          <div class="stack-group reveal shine-card">
-            <h3 class="stack-group-title">
-              <span class="stack-lang">Go</span>
-              <span class="stack-badge">primary</span>
-            </h3>
-            <div class="stack-tags">
-              <span class="tag-float">goroutines</span><span class="tag-float">channels</span><span class="tag-float">gRPC</span>
-              <span class="tag-float">protobuf</span><span class="tag-float">chi/echo</span><span class="tag-float">pgx</span>
-              <span class="tag-float">redis</span><span class="tag-float">kafka</span><span class="tag-float">docker</span>
-              <span class="tag-float">k8s</span><span class="tag-float">prometheus</span><span class="tag-float">jaeger</span>
-            </div>
-          </div>
-          <div class="stack-group reveal shine-card">
-            <h3 class="stack-group-title">
-              <span class="stack-lang">Python</span>
-              <span class="stack-badge stack-badge-ml">ML</span>
-            </h3>
-            <div class="stack-tags">
-              <span class="tag-float">PyTorch</span><span class="tag-float">scikit-learn</span><span class="tag-float">pandas</span>
-              <span class="tag-float">numpy</span><span class="tag-float">FastAPI</span><span class="tag-float">MLflow</span>
-              <span class="tag-float">ONNX</span><span class="tag-float">transformers</span>
-            </div>
-          </div>
-          <div class="stack-group reveal shine-card">
-            <h3 class="stack-group-title">
-              <span class="stack-lang">Infra</span>
-            </h3>
-            <div class="stack-tags">
-              <span class="tag-float">PostgreSQL</span><span class="tag-float">Redis</span><span class="tag-float">ClickHouse</span>
-              <span class="tag-float">NATS</span><span class="tag-float">RabbitMQ</span><span class="tag-float">Elasticsearch</span>
-              <span class="tag-float">Terraform</span><span class="tag-float">GitHub Actions</span><span class="tag-float">Linux</span>
-            </div>
-          </div>
-          <div class="stack-group reveal shine-card">
-            <h3 class="stack-group-title">
-              <span class="stack-lang">Web3</span>
-            </h3>
-            <div class="stack-tags">
-              <span class="tag-float">TON</span><span class="tag-float">Telegram Bot API</span><span class="tag-float">TON Connect</span>
-              <span class="tag-float">smart contracts</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics reveal">
-          <div class="metric">
-            <span class="metric-value" data-target="3">0</span><span class="metric-suffix">+</span>
-            <span class="metric-label" data-i18n="metric_1">проекта в проде</span>
-          </div>
-          <div class="metric">
-            <span class="metric-value" data-target="10">0</span><span class="metric-suffix">+</span>
-            <span class="metric-label" data-i18n="metric_2">технологий</span>
-          </div>
-          <div class="metric">
-            <span class="metric-value" data-target="100">0</span><span class="metric-suffix">%</span>
-            <span class="metric-label" data-i18n="metric_3">passion</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">// 03</span>
-          <h2 class="section-title scramble" data-i18n="projects_title" data-text="Проекты">Проекты</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="projects-list">
-          <article class="project-featured reveal shine-card">
-            <div class="project-num">01</div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-lang" data-i18n="p1_lang">Go · Library + Microservice</span>
-                <a href="https://github.com/AndreevAleksandrGo/rate-limiter" class="project-link magnetic" target="_blank" rel="noopener" aria-label="GitHub">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.345-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-              </div>
-              <h3 class="project-title">Rate Limiter Service</h3>
-              <p class="project-covers" data-i18n="p1_covers">Алгоритмы · Concurrency · Middlewares · gRPC · Тесты</p>
-              <p class="project-desc" data-i18n="p1_desc">Сервис ограничения запросов. Встраивается как библиотека (middleware для HTTP/gRPC) или разворачивается как sidecar-контейнер. Поддерживает Token Bucket и Sliding Window.</p>
-              <div class="project-tags">
-                <span>Go</span><span>Token Bucket</span><span>Sliding Window</span><span>gRPC</span><span>Middleware</span>
-              </div>
-              <a href="https://github.com/AndreevAleksandrGo/rate-limiter" class="project-cta magnetic" target="_blank" rel="noopener" data-i18n="p1_cta">
-                Смотреть на GitHub →
-              </a>
-            </div>
-            <div class="project-visual">
-              <pre class="project-code"><code><span class="c-kw">type</span> <span class="c-type">Limiter</span> <span class="c-kw">interface</span> {
-    <span class="c-fn">Allow</span>(key <span class="c-type">string</span>) <span class="c-type">bool</span>
-    <span class="c-fn">Wait</span>(ctx context.Context) <span class="c-type">error</span>
-}</code></pre>
-            </div>
-          </article>
-
-          <article class="project-featured reveal shine-card">
-            <div class="project-num">02</div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-lang" data-i18n="p2_lang">Go · Clean Architecture</span>
-                <a href="https://github.com/AndreevAleksandrGo/booking-system" class="project-link magnetic" target="_blank" rel="noopener" aria-label="GitHub">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.345-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-              </div>
-              <h3 class="project-title" data-i18n="p2_title">Система бронирования</h3>
-              <p class="project-covers" data-i18n="p2_covers">Архитектура · Транзакции · Message Broker · Docker</p>
-              <p class="project-desc" data-i18n="p2_desc">REST API для бронирования ресурсов — переговорок, билетов. При создании брони отправляется событие в Kafka/NATS для нотификации. Event-driven архитектура с чистым разделением слоёв.</p>
-              <div class="project-tags">
-                <span>Go</span><span>Clean Architecture</span><span>Kafka</span><span>NATS</span><span>Docker</span><span>PostgreSQL</span>
-              </div>
-              <a href="https://github.com/AndreevAleksandrGo/booking-system" class="project-cta magnetic" target="_blank" rel="noopener" data-i18n="p2_cta">
-                Смотреть на GitHub →
-              </a>
-            </div>
-            <div class="project-visual">
-              <pre class="project-code"><code><span class="c-cmt">// Event published on booking</span>
-<span class="c-kw">type</span> <span class="c-type">BookingCreated</span> <span class="c-kw">struct</span> {
-    ID     <span class="c-type">uuid.UUID</span>
-    UserID <span class="c-type">string</span>
-    Slot   time.Time
-}</code></pre>
-            </div>
-          </article>
-
-          <article class="project-featured reveal shine-card">
-            <div class="project-num">03</div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-lang">Go · Analytics · FinTech</span>
-                <a href="https://github.com/AndreevAleksandrGo/fintrack" class="project-link magnetic" target="_blank" rel="noopener" aria-label="GitHub">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.345-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-              </div>
-              <h3 class="project-title">FinTrack — Investment Portfolio Analyzer</h3>
-              <p class="project-covers" data-i18n="p3_covers">Временные ряды · Агрегации · Аналитика · Ребалансировка</p>
-              <p class="project-desc" data-i18n="p3_desc">Агрегирует инвестиционные портфели из брокеров, бирж и ручного ввода. Рассчитывает метрики доходности и риска, визуализирует аллокацию активов. Сложная математика и аналитика в реальном времени — не просто CRUD.</p>
-              <div class="project-tags">
-                <span>Go</span><span>Time Series</span><span>Portfolio</span><span>Risk Metrics</span><span>Analytics</span>
-              </div>
-              <a href="https://github.com/AndreevAleksandrGo/fintrack" class="project-cta magnetic" target="_blank" rel="noopener" data-i18n="p3_cta">
-                Смотреть на GitHub →
-              </a>
-            </div>
-            <div class="project-visual">
-              <pre class="project-code"><code><span class="c-fn">CalcSharpeRatio</span>(returns []<span class="c-type">float64</span>)
-<span class="c-fn">RebalancePortfolio</span>(target Allocation)
-<span class="c-cmt">// real-time analytics</span></code></pre>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-contact" id="contact">
-      <div class="container">
-        <div class="contact-wrap reveal">
-          <div class="contact-glow" aria-hidden="true"></div>
-          <span class="section-tag">// 04</span>
-          <h2 class="section-title scramble" data-i18n="contact_title" data-text="Давайте работать вместе">Давайте работать вместе</h2>
-          <p class="contact-desc" data-i18n="contact_desc">Открыт к интересным проектам, коллаборациям и обмену опытом.</p>
-          <div class="contact-links">
-            <a href="https://t.me/dji_coder" class="contact-btn magnetic ripple" target="_blank" rel="noopener">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-              <span>@dji_coder</span>
-            </a>
-            <a href="https://github.com/AndreevAleksandrGo" class="contact-btn magnetic ripple" target="_blank" rel="noopener">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>AndreevAleksandrGo</span>
-            </a>
-            <a href="mailto:aleksandrwork03@mail.ru" class="contact-btn magnetic ripple">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>aleksandrwork03@mail.ru</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="mobile-bar">
-    <div class="mobile-bar-inner">
-      <a href="https://t.me/dji_coder" class="bar-ghost" target="_blank" rel="noopener" aria-label="Telegram">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-      </a>
-      <a href="#contact" class="bar-primary" data-i18n="mobile_cta">Связаться</a>
-      <a href="https://github.com/AndreevAleksandrGo" class="bar-ghost" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span class="footer-prompt" id="footerType">&gt;_ DJI CODER</span>
-      <span class="footer-copy" data-i18n="footer_copy">© 2026 · Built with Go mindset</span>
-    </div>
-  </footer>
-
-  <script src="./js/i18n.js"></script>
-  <script src="./js/main.js"></script>
-</body>
-</html>
+<body>
+<header><div class="shell bar"><a class="brand" href="#hero"><img src="./assets/mark.svg" alt="" width="42" height="32">DJI CODER</a>
+<nav id="nav"><a href="#projects" data-i18n="nav_projects">Проекты</a><a href="#about" data-i18n="nav_about">О себе</a><a href="#stack" data-i18n="nav_stack">Стек</a><a href="#contact" data-i18n="nav_contact">Контакты</a></nav>
+<div class="tools"><div class="lang-switch" role="group" aria-label="Language"><button class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button><span>/</span><button class="lang-btn" data-lang="en" aria-pressed="false">EN</button></div>
+<a class="talk" href="#contact"><span data-i18n="btn_contact">Связаться</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button class="menu-toggle" aria-label="Меню" data-i18n-aria="menu_label" aria-controls="nav" aria-expanded="false"><i></i><i></i></button></div></div></header>
+<main>
+<section id="hero"><div class="shell stage">
+<div class="intro">
+<div class="status"><i></i><span data-i18n="hero_status">Открыт для проектов</span></div>
+<h1><span>Web <em>&amp;</em></span> <span>Backend</span> <span>Developer<em>.</em></span></h1>
+<p data-i18n="hero_desc">Создаю сайты с 3D-анимацией, веб-приложения и серверные сервисы на Go.</p>
+<div class="actions"><a class="btn primary" href="#projects"><span data-i18n="view">Смотреть проекты</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+<a class="btn ghost" href="https://github.com/AndreevAleksandrGo" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.395-.135-.345-.72-1.395-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a></div>
+</div>
+<div class="art"><div class="dots"></div>
+<div id="sculpt" tabindex="0" role="group" data-i18n-aria="orbit"><img src="./assets/knot.webp" fetchpriority="high" alt=""><canvas></canvas></div>
+<div class="hint"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg> <span data-i18n="rotate">Потяните, чтобы вращать</span></div></div>
+</div>
+<div class="shell ticker" aria-label="Tech stack"><span>React</span><i></i><span>TypeScript</span><i></i><span>Three.js</span><i></i><span>Go</span><i></i><span>Python</span><i></i><span>PostgreSQL</span><i></i><span>Docker</span></div></section>
+<section class="block shell" id="projects"><div class="section-head"><h2 data-i18n="projects_title">Проекты</h2><i></i><small>/01</small></div>
+<article class="feature reveal"><a class="visual" href="./vanta/" aria-label="VANTA"><img src="./vanta/core/0.webp" loading="lazy" alt=""><img src="./vanta/core/1.webp" loading="lazy" alt=""><span>VANTA</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="details"><small>Web development / 3D</small><h3>VANTA</h3>
+<p data-i18n="vanta">Интерактивный сайт для вымышленной финтех-платформы. При прокрутке сейф раскрывается и показывает путь платежа. В демо можно проверить заявку и согласовать её.</p>
+<div class="tags"><span>React</span><span>TypeScript</span><span>Three.js</span><span>GSAP</span><span>Blender</span></div>
+<div class="actions"><a href="./vanta/" class="btn primary"><span data-i18n="visit">Открыть сайт</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="textlink" href="./vanta/#case-study"><span data-i18n="case">Как это сделано</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></article>
+<div class="projects"><article class="service reveal"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 18h20M4 13l4-7 4 7 4-7 4 7"/></svg><small>Backend / 01</small></div>
+ <h3 >Rate Limiter Service</h3><p data-i18n="p1_desc"></p>
+ <div class="footline"><span>Go · gRPC</span><a href="https://github.com/AndreevAleksandrGo/rate-limiter" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article class="service reveal"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 11h18m-13 4h3m2 0h3"/></svg><small>Backend / 02</small></div>
+ <h3 data-i18n="p2_title">Система бронирования</h3><p data-i18n="p2_desc"></p>
+ <div class="footline"><span>Go · Kafka</span><a href="https://github.com/AndreevAleksandrGo/booking-system" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article class="service reveal"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20V4m0 16h19M6 15l5-6 4 3 6-8"/></svg><small>Backend / 03</small></div>
+ <h3 >FinTrack</h3><p data-i18n="p3_desc"></p>
+ <div class="footline"><span>Go · FinTech</span><a href="https://github.com/AndreevAleksandrGo/fintrack" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article></div></section><section class="block shell" id="about"><div class="section-head"><h2 data-i18n="about_title">О себе</h2><i></i><small>/02</small></div><div class="about-grid reveal"><div class="identity"><img src="./assets/avatar.png" alt="DJI CODER" width="116" height="116" loading="lazy"><div><strong>DJI CODER</strong><small>Web &amp; Backend</small></div></div><div><h3 data-i18n="about_lead"></h3><p data-i18n="about_body"></p></div></div></section><section class="block shell" id="stack"><div class="section-head"><h2 data-i18n="stack_title">Технологии</h2><i></i><small>/03</small></div><div class="stack-row reveal"><h3>Web & 3D</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Three.js</span><span>GSAP</span><span>Blender</span></div></div><div class="stack-row reveal"><h3>Go</h3><div class="tags"><span>gRPC</span><span>goroutines</span><span>channels</span><span>protobuf</span><span>chi/echo</span><span>pgx</span></div></div><div class="stack-row reveal"><h3>Python · ML</h3><div class="tags"><span>PyTorch</span><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>FastAPI</span><span>MLflow</span><span>ONNX</span><span>transformers</span></div></div><div class="stack-row reveal"><h3>Infra</h3><div class="tags"><span>PostgreSQL</span><span>Redis</span><span>ClickHouse</span><span>Kafka</span><span>NATS</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>Linux</span><span>Prometheus</span><span>Jaeger</span><span>RabbitMQ</span><span>Elasticsearch</span><span>GitHub Actions</span></div></div><div class="stack-row reveal"><h3>Web3</h3><div class="tags"><span>TON</span><span>Telegram Bot API</span><span>TON Connect</span><span>Smart contracts</span></div></div></section><section id="contact"><div class="shell reveal"><small data-i18n="nav_contact">Контакты</small><h2 data-i18n="contact_title">Обсудим проект?</h2>
+<p data-i18n="contact_desc"></p><div class="actions"><a class="btn primary" href="https://t.me/dji_coder" target="_blank" rel="noopener">Telegram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn ghost" href="mailto:aleksandrwork03@mail.ru">aleksandrwork03@mail.ru <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section>
+</main><footer class="shell"><a class="brand" href="#hero"><img src="./assets/mark.svg" alt="" width="42" height="32">DJI CODER</a><a class="textlink" href="https://github.com/AndreevAleksandrGo">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="top" href="#hero" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></footer>
+<script src="./js/i18n.js?v=web3"></script><script src="./js/main.js?v=web3"></script><script type="module" src="./js/sculpt.js?v=web3"></script></body></html>
